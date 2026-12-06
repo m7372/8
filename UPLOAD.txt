@@ -1,0 +1,16 @@
+Alameeere — GitHub Pages
+
+1. فك ضغط الملف على جهازك.
+2. ارفع المحتويات نفسها إلى جذر مستودع 8، وليس المجلد الذي يحتويها.
+   يجب أن يظهر index.html مباشرة بجانب assets وsrc و.nojekyll.
+   احذف favicon.ico القديم من المستودع إن كان موجوداً؛ هذه النسخة تستخدم favicon.svg بشعار Alameeere.
+3. في GitHub: Settings > Pages > Build and deployment > Deploy from a branch.
+   اختر الفرع الذي رفعت إليه الملفات (مثل main) والمجلد / (root)، ثم Save.
+4. بعد اكتمال نشر GitHub Pages افتح https://m7372.github.io/8/.
+
+لا تحتاج إلى npm أو أي عملية بناء أو خادم. جميع مسارات ملفات المشغل نسبية.
+لإضافة روابطك المرخّصة، عدّل src/config/channels.json في المستودع.
+الخانات السبع فارغة؛ ضع رابط HTTPS داخل FHD أو HD أو SD مع إبقاء JSON صالحاً.
+الصيغ: m3u8، TS، MPD غير المشفّر، MP4، WebM، MKV، HTTP-FLV.
+تشغيل MKV يعتمد على المتصفح وترميز الفيديو. يجب أن يسمح مصدر البث بالوصول من موقعك (CORS).
+لا توجد روابط IPTV أو مفاتيح DRM / ClearKey ضمن هذه النسخة.
