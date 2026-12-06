@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص المصدر</title>
+<style>
+  body{background:#0b0b0b;color:#eee;font:14px/1.6 system-ui,sans-serif;margin:0;padding:14px}
+  h1{font-size:16px;margin:0 0 10px}
+  input{width:100%;box-sizing:border-box;padding:10px;background:#151515;color:#eee;border:1px solid #333;border-radius:8px;direction:ltr;font-size:12px}
+  .row{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+  button{flex:1;min-width:120px;padding:12px;background:#1d1d1d;color:#eee;border:1px solid #3a3a3a;border-radius:8px;font-size:13px}
+  button:active{background:#2c2c2c}
+  pre{background:#000;border:1px solid #262626;border-radius:8px;padding:10px;min-height:180px;white-space:pre-wrap;word-break:break-all;font-size:11px;direction:ltr;text-align:left;overflow:auto}
+  video{width:100%;margin-top:10px;background:#000;border-radius:8px}
+  .ok{color:#3ddc84}.bad{color:#ff6b6b}
+</style>
+</head>
+<body>
+<h1>فحص المصدر</h1>
+<input id="u" value="https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814113.m3u8">
+<div class="row">
+  <button id="f">1) اجلب أول 400 بايت</button>
+  <button id="p">2) شغّل بـ hls.js</button>
+  <button id="t">3) شغّل بـ mpegts.js</button>
+</div>
+<pre id="log">جاهز. اضغط الزر الأول فقط أولاً.</pre>
+<video id="v" controls playsinline muted></video>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest/dist/hls.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mpegts.js@latest/dist/mpegts.js"></script>
+<script>
+const log = (...a) => { const l = document.getElementById('log'); l.textContent += '\n' + a.join(' '); l.scrollTop = l.scrollHeight; };
+const url = () => document.getElementById('u').value.trim();
+const v = document.getElementById('v');
+let hls = null, mts = null;
+
+function stop() {
+  if (hls) { hls.destroy(); hls = null; }
+  if (mts) { mts.destroy(); mts = null; }
+  v.removeAttribute('src'); v.load();
+}
+
+document.getElementById('f').onclick = async () => {
+  document.getElementById('log').textContent = '';
+  stop();
+  const u = url();
+  log('GET', u);
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 6000);
+  try {
+    const r = await fetch(u, { signal: ctrl.signal, headers: { accept: '*/*' } });
+    log('status:', r.status);
+    log('content-type:', r.headers.get('content-type'));
+    log('access-control-allow-origin:', r.headers.get('access-control-allow-origin'));
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    let out = '';
+    while (out.length < 400) {
+      const { value, done } = await reader.read();
+      if (done) { log('(انتهى البث)'); break; }
+      out += dec.decode(value, { stream: true });
+    }
+    ctrl.abort();
+    log('--- أول 400 حرف ---');
+    log(out.slice(0, 400));
+    if (out.trimStart().startsWith('#EXTM3U')) log('النتيجة: بلاي‌ليست HLS صالحة');
+    else if (out.trimStart().startsWith('#EXT')) log('النتيجة: بلاي‌ليست لكن ليست HLS');
+    else log('النتيجة: ليست نصاً — بث ثنائي (TS على الأغلب)');
+  } catch (e) {
+    log('توقف القراءة:', e.name === 'AbortError' ? 'انتهت المهلة (طبيعي إن كان بثاً مباشراً)' : e.message);
+  } finally { clearTimeout(timer); }
+};
+
+document.getElementById('p').onclick = () => {
+  stop(); document.getElementById('log').textContent = '';
+  if (!window.Hls || !Hls.isSupported()) { log('hls.js غير مدعوم'); return; }
+  hls = new Hls({ lowLatencyMode: true, liveSyncDurationCount: 3, maxBufferLength: 30 });
+  hls.on(Hls.Events.MANIFEST_PARSED, () => { log('نجح تحليل المانيفست'); v.play().catch(() => {}); });
+  hls.on(Hls.Events.ERROR, (_, d) => log('خطأ:', d.fatal ? 'قاتل' : 'عادي', d.type, d.details));
+  hls.loadSource(url());
+  hls.attachMedia(v);
+};
+
+document.getElementById('t').onclick = () => {
+  stop(); document.getElementById('log').textContent = '';
+  if (!window.mpegts || !mpegts.isSupported()) { log('mpegts.js غير مدعوم'); return; }
+  mts = mpegts.createPlayer({ type: 'mse', isLive: true, url: url() },
+    { enableWorker: true, liveBufferLatencyChasing: true, lazyLoad: false });
+  mts.on(mpegts.Events.ERROR, (t, d) => log('خطأ:', t, d));
+  mts.on(mpegts.Events.MEDIA_INFO, (i) => log('بدأ استقبال بيانات:', JSON.stringify(i)));
+  mts.attachMediaElement(v);
+  mts.load();
+  v.play().catch(() => {});
+};
+</script>
+</body>
+</html>
