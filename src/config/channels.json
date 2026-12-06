@@ -1,8 +1,30 @@
 [
-  {
-    "id": 1,
-    "FHD": "https://8.m737217130.workers.dev/?url=http://a.norzro.cfd:80/8667593288/2505245402/814113",
-    "HD": "https://8.m737217130.workers.dev/?url=http://a.norzro.cfd:80/8667593288/2505245402/814106",
-    "SD": "https://8.m737217130.workers.dev/?url=http://a.norzro.cfd:80/8667593288/2505245402/814099"
-  }
+  { "id": 1,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814113.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814106.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814099.m3u8" },
+  { "id": 2,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814112.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814105.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814098.m3u8" },
+  { "id": 3,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814111.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814104.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814097.m3u8" },
+  { "id": 4,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814110.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814103.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814096.m3u8" },
+  { "id": 5,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814109.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814102.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814095.m3u8" },
+  { "id": 6,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814108.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814101.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814094.m3u8" },
+  { "id": 7,
+    "FHD": "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814107.m3u8",
+    "HD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814100.m3u8",
+    "SD":  "https://8.m737217130.workers.dev/http/a.norzro.cfd/live/8667593288/2505245402/814093.m3u8" }
 ]
