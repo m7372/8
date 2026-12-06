@@ -1,8 +1,32 @@
 [
   {
     "id": 1,
+    "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814113",
+    "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814106",
+    "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814099"
+  },
+  {
+    "id": 2,
     "FHD": "https://corsproxy.io/?url=http://a.norzro.cfd:80/8667593288/2505245402/814113",
     "HD": "https://corsproxy.io/?url=http://a.norzro.cfd:80/8667593288/2505245402/814106",
     "SD": "https://corsproxy.io/?url=http://a.norzro.cfd:80/8667593288/2505245402/814099"
+  },
+  {
+    "id": 3,
+    "FHD": "https://api.allorigins.win/raw?url=http://a.norzro.cfd:80/8667593288/2505245402/814113",
+    "HD": "https://api.allorigins.win/raw?url=http://a.norzro.cfd:80/8667593288/2505245402/814106",
+    "SD": "https://api.allorigins.win/raw?url=http://a.norzro.cfd:80/8667593288/2505245402/814099"
+  },
+  {
+    "id": 4,
+    "FHD": "https://api.codetabs.com/v1/proxy?quest=http://a.norzro.cfd:80/8667593288/2505245402/814113",
+    "HD": "https://api.codetabs.com/v1/proxy?quest=http://a.norzro.cfd:80/8667593288/2505245402/814106",
+    "SD": "https://api.codetabs.com/v1/proxy?quest=http://a.norzro.cfd:80/8667593288/2505245402/814099"
+  },
+  {
+    "id": 5,
+    "FHD": "https://thingproxy.freeboard.io/fetch/http://a.norzro.cfd:80/8667593288/2505245402/814113",
+    "HD": "https://thingproxy.freeboard.io/fetch/http://a.norzro.cfd:80/8667593288/2505245402/814106",
+    "SD": "https://thingproxy.freeboard.io/fetch/http://a.norzro.cfd:80/8667593288/2505245402/814099"
   }
 ]
