@@ -1,9 +1,44 @@
 [
-  { "id": 1, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814113", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814106", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814099" },
-  { "id": 2, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814112", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814105", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814098" },
-  { "id": 3, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814111", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814104", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814097" },
-  { "id": 4, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814110", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814103", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814096" },
-  { "id": 5, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814109", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814102", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814095" },
-  { "id": 6, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814108", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814101", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814094" },
-  { "id": 7, "FHD": "http://a.norzro.cfd:80/8667593288/2505245402/814107", "HD": "http://a.norzro.cfd:80/8667593288/2505245402/814100", "SD": "http://a.norzro.cfd:80/8667593288/2505245402/814093" }
+  {
+    "id": 1,
+    "FHD": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "HD": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "SD": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8"
+  },
+  {
+    "id": 2,
+    "FHD": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+    "HD": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+    "SD": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8"
+  },
+  {
+    "id": 3,
+    "FHD": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd",
+    "HD": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd",
+    "SD": "https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd"
+  },
+  {
+    "id": 4,
+    "FHD": "",
+    "HD": "",
+    "SD": ""
+  },
+  {
+    "id": 5,
+    "FHD": "",
+    "HD": "",
+    "SD": ""
+  },
+  {
+    "id": 6,
+    "FHD": "",
+    "HD": "",
+    "SD": ""
+  },
+  {
+    "id": 7,
+    "FHD": "",
+    "HD": "",
+    "SD": ""
+  }
 ]
